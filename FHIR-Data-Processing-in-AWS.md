@@ -20,10 +20,18 @@ One NDJSON file is moved from the source s3 folder to the destination s3 bucket.
 ## Lambda 2: AWSDataProcess
 This lambda listens on the Process S3 Folder and starts processing one file. It picks FHIR resource from the file one line at a time. Then it calls the AWS HealthLake service to push the fhir resource into the health lake. Once a file has been successfully processed, the file is moved to the Final S3 Bucket.  If there are any errors while processing, the lambda moves the file to error s3 bucket and exits.
 
-Input Parameters to the Lambda
+### Input Parameters to the Lambda
 * Source S3 Bucket Name - (Process S3 Bucket)
 * Error S3 Bucket Name
 * Final S3 Bucket Name
 * AWS HealthLake URL
+
+### End Result
+Data from an NDJSON file is pushed into AWS HealthLake.  
+After successful processing, the file is moved to Final S3 Bucket.
+For any errors during processing, the file is moved to Error S3 Bucket.
+
+## Lambda 3: AWSErrorProcessing
+TBD
 
 
