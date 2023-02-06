@@ -49,3 +49,5 @@ This Lambda is scheduled for every 30 minutes using **AWS Event Bridge**.
 TBD
 
 
+# References
+https://github.com/RushUniversityMedicalCenter/aws-data-tools/wiki/Python-Code-Samples-for-AWS-Lambda
