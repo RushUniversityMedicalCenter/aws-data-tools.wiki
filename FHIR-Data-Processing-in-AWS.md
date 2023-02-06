@@ -19,6 +19,9 @@ This lambda moves the NDJSON file from the source s3 Folder to a Process S3 Fold
 ### End Result
 One NDJSON file is moved from the source s3 folder to the destination s3 bucket.
 
+### Kickoff
+This lamda should be configured as a listener on the S3 source bucket and invoked when files land in the bucket.
+
 
 ***
 
@@ -35,6 +38,9 @@ This lambda listens on the Process S3 Folder and starts processing one file. It 
 Data from an NDJSON file is pushed into AWS HealthLake.  
 After successful processing, the file is moved to Final S3 Bucket.
 For any errors during processing, the file is moved to Error S3 Bucket.
+
+### Kickoff
+This Lambda is scheduled for every 30 minutes using **AWS Event Bridge**.
 
 
 ***
