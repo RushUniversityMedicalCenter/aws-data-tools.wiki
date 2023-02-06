@@ -19,8 +19,10 @@ aws_auth = AWSSigV4('healthlake',
 
 
 ## Note: 
-DATA_STORE_ID:  replace with the data store id
+DATA_STORE_ID:  replace with the data store id 
+
 ACCESS_ID:  Developer access id
+
 ACCESS_KEY:  Developer access key
 
 
