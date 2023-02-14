@@ -46,8 +46,34 @@ This Lambda is scheduled for every 30 minutes using **AWS Event Bridge**.
 ***
 
 ## Lambda 3: AWSErrorProcessing
-TBD
+Records that produce an error will be logged to a flat file with the following columns:
+JSON record, Error Code, Error Reason, timestamp (current time), file name
 
+### Records that are incompatible with FHIR
+The records with a 400 error code will be written to:
+a log file with the file name in the following format: error_bad_record_[YYYYMMDDHHmmss].log
+There will be only one of these files created for each run.
+
+### Records not processed due to API service issues
+The records with other error codes (error codes other than 400) will be written to:
+a log file a log file with the file name in the following format: error_unprocessed_record_[YYYYMMDDHHmmss].log
+There will only be one of these files created for each run.
+
+### Reprocessing
+Records written to the 'error_unprocessed_record_xxxxxx.log' will go through another processing attempt.  This process will run once a day only.  The processed 'error_unprocessed_record' log file should be archived* once it is reprocessed.
+
+There are three outcomes for a record being reprocessed:
+1. Successful PUT operation:  Move onto the next record.
+2. Error code 400:  Write record out to a error_bad_record_[YYYYMMDDHHmmss].log file and move onto next record.
+3. Other error codes (not 400):  Write record out to a 'error_unprocessed_record_xxxxxx.log' file and move onto next record.
+
+![AWS_Error_Processing](https://user-images.githubusercontent.com/72506809/218765590-22165e0d-d57a-40fa-97f7-91199a5223a4.JPG)
+
+
+*For archiving: move the file to an archive folder and delete it from the original location
+
+### Error Reporting (TBD)
+Each week the records in the 'error_bad_record_xxxxx.log' files should be consolidated into a report to send to the Epic team for review.
 
 # References
 https://github.com/RushUniversityMedicalCenter/aws-data-tools/wiki/Python-Code-Samples-for-AWS-Lambda
