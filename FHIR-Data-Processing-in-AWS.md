@@ -86,8 +86,9 @@ Due to lambdas having a 15 minute runtime limit, large files will have to be spl
 
 
 
-## Error Reporting (TBD)
+## Error Reporting and Processing Stats Reporting (TBD)
 Each week the records in the 'error_bad_record_xxxxx.log' files should be consolidated into a report to send to the Epic team for review.
+Aggregate and detailed view to see how many records were processed (daily, and file level)
 
 # References
 https://github.com/RushUniversityMedicalCenter/aws-data-tools/wiki/Python-Code-Samples-for-AWS-Lambda
