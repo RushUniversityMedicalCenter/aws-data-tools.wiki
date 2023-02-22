@@ -46,8 +46,11 @@ This Lambda is scheduled for every 30 minutes using **AWS Event Bridge**.
 ***
 
 ## Lambda 3: AWSErrorProcessing
-Records that produce an error will be logged to a flat file with the following columns:
+Records that produce an error* will be logged to a flat file with the following columns:
 JSON record, Error Code, Error Reason, timestamp (current time), file name
+
+Error codes are defined as 4xx and 5xx.
+
 
 ### Records that are incompatible with FHIR
 The records with a 400 error code will be written to:
