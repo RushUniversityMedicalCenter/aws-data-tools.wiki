@@ -72,7 +72,18 @@ There are three outcomes for a record being reprocessed:
 
 *For archiving: move the file to an archive folder and delete it from the original location
 
-### Error Reporting (TBD)
+## Lambda 4: AWSFileSplit
+Due to lambdas having a 15 minute runtime limit, large files will have to be split into smaller files so that each lambda run can run under the 15 minute window.
+
+### Input Parameters to the Lambda (TBD)
+
+### End Result (TBD)
+
+### Kickoff (TBD)
+
+
+
+## Error Reporting (TBD)
 Each week the records in the 'error_bad_record_xxxxx.log' files should be consolidated into a report to send to the Epic team for review.
 
 # References
