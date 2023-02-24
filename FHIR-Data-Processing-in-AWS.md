@@ -54,12 +54,12 @@ Error codes are defined as 4xx and 5xx.
 
 ### Records that are incompatible with FHIR
 The records with a 400 error code will be written to:
-a log file with the file name in the following format: error_bad_record_[YYYYMMDDHHmmss].log
+a log file with the file name in the following format: error_bad_record_[YYYYMMDDTHHmmss].log
 There will be only one of these files created for each run.
 
 ### Records not processed due to API service issues
 The records with other error codes (error codes other than 400) will be written to:
-a log file a log file with the file name in the following format: error_unprocessed_record_[YYYYMMDDHHmmss].log
+a log file a log file with the file name in the following format: error_unprocessed_record_[YYYYMMDDTHHmmss].log
 There will only be one of these files created for each run.
 
 ### Reprocessing
@@ -72,6 +72,12 @@ There are three outcomes for a record being reprocessed:
 
 ![AWS_Error_Processing](https://user-images.githubusercontent.com/72506809/218765590-22165e0d-d57a-40fa-97f7-91199a5223a4.JPG)
 
+
+### Input Parameters to the Lambda (TBD)
+
+### End Result (TBD)
+
+### Kickoff (TBD)
 
 *For archiving: move the file to an archive folder and delete it from the original location
 
